@@ -62,8 +62,9 @@ to the next word.
 
 ## The word list
 
-The 1000 nouns from Check Your Danish live in `CheckYourNouns/wwwroot/nouns.json`, one noun per
-line in every language, each written as `gender word`:
+2000 nouns live in `CheckYourNouns/wwwroot/nouns.json`, one noun per line in every language, each
+written as `gender word`. No word is longer than 10 characters in any of the languages (spaces and
+hyphens count, Œ counts as two), so every word fits on screen and is quick to type:
 
 ```json
 {"da": "en mand", "en": "a man", "de": "der Mann", "fr": "m homme", "it": "m uomo",
@@ -83,6 +84,15 @@ line in every language, each written as `gender word`:
 translations shown under the prompt. Words whose letters can't be typed on the target keyboard
 are skipped for that pair. Words come in random order, and every word is shown once before any
 repeats.
+
+After editing the list, check it. Errors (a missing language, an unknown gender code, a word over
+10 characters, a letter the keyboard can't type) make the script fail; warnings (a one-letter word,
+a doubtful *a*/*an*, the same English word twice without a `label`) are listed with their line in
+`nouns.json`:
+
+```powershell
+powershell -File tools\check-nouns.ps1
+```
 
 ## Run
 

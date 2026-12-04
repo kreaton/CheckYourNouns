@@ -129,6 +129,10 @@ push to `main` (or manually from the Actions tab).
 
 The page uses a relative `<base href="./">`, so it works in any folder.
 
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for what changed in each deployed version. It is rebuilt from the commit history after every deploy (`.github/workflows/changelog.yml`).
+
 ## License & Authorship
 
 This project is distributed under the terms of the [MIT License](LICENSE).
